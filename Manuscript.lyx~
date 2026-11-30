@@ -96,29 +96,66 @@
 \begin_body
 
 \begin_layout Title
-
-\lang english
-The role of demographic feedback on the evolution of developmental windows
+The role of demography in the evolution of developmental strategies and the emergence of sensitive periods
 \end_layout
 
 \begin_layout Section
-
-\lang english
 Introduction
 \end_layout
 
 \begin_layout Standard
+Interactions between individual variation and population dynamics are of growing interest,
+ as we attempt to refine our predictions as to the resilience of species and ecosystems to anthropogenic stressors—
+such as human land use,
+ pollution,
+ surging global temperatures,
+ droughts,
+ wild fires,
+ floods,
+ ocean acidification,
+ rising sea levels,
+ and the passing of climate tipping points (CITE).
+ One source of individual variation is of particular interest,
+ phenotypic plasticity.
+ Phenotypic plasticity is where individuals alter their phenotype in response to some extrinsic environmental cue;
+ it is often assumed that if individual variation were appropriately responsive to anthropogenic stressors,
+ either through selection or adaptive phenotypic plasticity,
+ we may see greater resilience.
+ However,
+ initial investigations show that interactions between individual variation (via phenotypic plasticity) and population densities can generate less helpful dynamics,
+ as investigated by Brass et al.
+ (2021) in Blowflies.
+ In both their mathematical models and their lab experiments,
+ they generated the counter-intuitive prediction that high performance individuals will be observed in poor environmental conditions in spite of their developmental handicaps,
+ because these conditions produce low population densities and so low competition at adulthood.
+ Meanwhile,
+ high quality individuals can only emerge in favourable conditions that will also afford high survival rates and so greater competition for resources at adulthood,
+ and so the lowest observed performance.
+ it remains to be seen how adaptation and internal cues influence this dynamic.
+ While plasticity may buffer climate effects for high density populations,
+ and low competition may compensate for stressors in low density populations,
+ these dynamics are troubling from the perspective of adaptation.
+ Consider that an appropriate response to climatic cues may be to invest in developing a more costly alternative phenotype.
+ Small and vulnerable populations may benefit from high individual level performance but they cannot afford costly alternative phenotypes,
+ meaning alternative phenotypes wont be expressed,
+ and so will not be exposed to selection pressures;
+ density dependence buffers climatic effects but the underlying resource constraints during development may prevent phenotypic accommodation,
+ and therefore reduce population evolvability,
+ and therefore limit their long-term climate resilience.
+ 
+\end_layout
 
-\lang english
-There is an ongoing mass extinction event and,
- as many of the relevant anthropogenic stressors continue to worsen—
-not least but not limited to rising global temperatures and the consequent risks of climate system breakdown (CITE)—
-biological models have an important job to do in predicting the demographic and adaptive responses of species and ecosystems to these changing conditions.
- There remains much we can do,
+\begin_layout Standard
+Another source of hope is that adaptive responses can be surprisingly rapid despite the mutation rates being low (CITE),
+ but this may largely depend on selection for standing genetic and epigenetic variation which must be of limited adaptive scope (CITE).
+\end_layout
+
+\begin_layout Standard
+There remains much we can do,
  in principle,
  to improve these models and so generate more robust and informative guidance for policy makers.
  For instance,
- models of demographic change have yet to synthesise reports from the evolutionary theory literature of the great speeds (within ecological timescales) at which adaptation can occur and of the important role of plasticity and agency of individuals in directing this adaptation (CITE).
+ models of demographic change have yet to synthesise reports from the evolutionary theory literature of the great speeds (within ecological timescales) at which adaptation can occur and of the important role of plasticity and agency of individuals in accommodating this adaptation and resilience (westeberhard)(CITE).
  Benton (2012) (CITE),
  shows how the complexities of real populations resulting from individual-level genetic variation and plasticity can play a strong role in population responses.
  We need more models like this,
@@ -134,40 +171,39 @@ biological models have an important job to do in predicting the demographic and 
  
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Standard
+Populations seem to differ in their climate resilience (CITE)
+\end_layout
 
-\lang english
+\begin_layout Standard
+There is an ongoing mass extinction event and,
+ as many of the relevant 
+\end_layout
+
+\begin_layout Subsection
 Main question with examples
 \end_layout
 
 \begin_layout Standard
-
-\lang english
 The main question is,
  given the predictability and severity of food limitations in an organism's environment,
  over what length of time do individuals invest in developing higher reproductive quality at an opportunity cost to investing in growth to exploit periods of abundant food?
 \end_layout
 
 \begin_layout Standard
-
-\lang english
 Developmental windows are periods in development where sensitivity to cues is heightened.
 \end_layout
 
 \begin_layout Standard
-
-\lang english
 Walasek et al.
  (2021),
  Walasek et al.
  (2022) find that the timing of when sensitive periods emerge depends on the reliability of cues increases across ontogeny,
- and their results suggest that both information and phenotypic states are modeled,
- with incremental development in fluctuating environments favouring residual development across ontogeny.
+ and their results suggest that both information and phenotypic states are modelled,
+ with incremental development in fluctuating environments favouring residual (what?) development across ontogeny.
 \end_layout
 
 \begin_layout Standard
-
-\lang english
 Further,
  Walasek et al (2024) review current theory and empirical literature and suggest future models could better integrate with empirical research by incorporating phenomena found in empirical systems into our models,
  and design more models that can be tailored to the life histories of specific species.
@@ -179,48 +215,27 @@ Further,
 \end_layout
 
 \begin_layout Subsection
-
-\lang english
 Developmental windows and sensitive periods
 \end_layout
 
 \begin_layout Subsection
-
-\lang english
 Demography,
  agency and life-history
 \end_layout
 
-\begin_layout Standard
-
-\lang english
-Feedback between plastic responses and population dynamics has been explored for fixed reaction norms by Brass et al.
- (2021) who showed that ___.
- However,
- it is unclear how these eco-devo dynamics will play out over evolutionary time.
-\end_layout
-
 \begin_layout Subsection
-
-\lang english
 Hypothesis
 \end_layout
 
 \begin_layout Subsection
-
-\lang english
 Methods
 \end_layout
 
 \begin_layout Section
-
-\lang english
 The Model Outline
 \end_layout
 
 \begin_layout Standard
-
-\lang english
 We model a large population of asexual individuals,
  distributed in a metapopulation across habitat patches of equal size and quality,
  but each with a population density state with transition probabilities determined by the local population's growth rate.
@@ -263,8 +278,6 @@ upon which their developmental strategy is dependent,
 \end_layout
 
 \begin_layout Standard
-
-\lang english
 We assume mutations are rare and of small effect such that effectively all individuals across the metapopulation have the same state-dependent developmental strategy (henceforth referred to as the resident strategy).
  Given the resident strategy we then do a forward projection using a Markov chain until demographic stability is reached at the metapopulation level (i.e.
  among patches).
@@ -276,28 +289,20 @@ We assume mutations are rare and of small effect such that effectively all indiv
 \end_layout
 
 \begin_layout Subsection
-
-\lang english
 The Life Cycle and Demographic Feedback
 \end_layout
 
 \begin_layout Standard
-
-\lang english
 We model the life cycle of both individuals and of the patches they reside in (see figure 1).
 \end_layout
 
 \begin_layout Enumerate
-
-\lang english
 Newborns disperse into random patches,
  with accurate prior information as to the probability distribution over patch population density states,
  and causing transitions in patch population density states.
 \end_layout
 
 \begin_layout Enumerate
-
-\lang english
 Individuals forage,
  with food availability being a random variable,
  normally distributed,
@@ -305,14 +310,10 @@ Individuals forage,
 \end_layout
 
 \begin_layout Enumerate
-
-\lang english
 Individuals update their patch information state given informativeness of food availability.
 \end_layout
 
 \begin_layout Enumerate
-
-\lang english
 Immature individuals allocate a proportion of their ingested energy towards increasing their future reproductive quality given their developmental strategy,
  the rest of the energy goes towards maturation (increasing their size).
  Mature individuals do not grow,
@@ -320,28 +321,20 @@ Immature individuals allocate a proportion of their ingested energy towards incr
 \end_layout
 
 \begin_layout Enumerate
-
-\lang english
 Individuals die given a baseline probability of death from exogenous factors and given perturbations in patch quality (e.g.
  disease outbreaks) influenced by the patch population density state,
  and in turn causing transitions of patch states to lower population densities.
 \end_layout
 
 \begin_layout Enumerate
-
-\lang english
 Individuals that are of maximum size are mature and reproduce at rate determined by their reproductive quality state.
 \end_layout
 
 \begin_layout Subsection
-
-\lang english
 State dimensions
 \end_layout
 
 \begin_layout Itemize
-
-\lang english
 Patch population density state,
  
 \begin_inset Formula $n\in\{0,1\}$
@@ -357,8 +350,6 @@ Patch population density state,
 \end_layout
 
 \begin_layout Itemize
-
-\lang english
 Size state,
  
 \begin_inset Formula $s\in\{1,2,...,S\}$
@@ -373,8 +364,6 @@ Size state,
 \end_layout
 
 \begin_layout Itemize
-
-\lang english
 Patch belief state,
  
 \begin_inset Formula $\pi=\{0,1/I,2/I,...,(I-1)/I,I/I\}$
@@ -390,8 +379,6 @@ Patch belief state,
 \end_layout
 
 \begin_layout Itemize
-
-\lang english
 Reproductive quality state,
  
 \begin_inset Formula $m\in\{0,1/M,2/M,...,M/M\}$

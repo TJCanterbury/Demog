@@ -1019,8 +1019,8 @@ impl Environment {
             self.rhon[0].fill(0.);
             self.rhon[1].fill(0.);
             for state in 0..N_states{
-                self.rhon[0][state] += (plab[0][1] * self.rhohat[1][state] * (self.q(0)/self.q(1)) + plab[0][0] * self.rhohat[0][state]);
-                self.rhon[1][state] += (plab[1][1] * self.rhohat[1][state] + plab[1][0] * self.rhohat[0][state]);
+                self.rhon[0][state] += plab[0][1] * self.rhohat[1][state] * (self.q(0)/self.q(1)) + plab[0][0] * self.rhohat[0][state];
+                self.rhon[1][state] += plab[1][1] * self.rhohat[1][state] + plab[1][0] * self.rhohat[0][state];
                 // println!("pcsurvival: {}, plab00: {}, plab01: {}, plab10: {}, plab11: {}", self.pcsurvival[state], plab[0][0], plab[0][1], plab[1][0], plab[1][1]);
             }         
             let mut cumul = 0.;
