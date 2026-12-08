@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.10.25)  6 DEC 2026 17:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.10.25)  8 DEC 2026 13:27
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1003,9 +1003,8 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.109 	\begin
-             {tcolorbox}[sharp corners, colback=green!5!white, opacityframe=...
-[1] [2]
+l.109 	\pagebreak
+                  [1] [2]
 
 Package natbib Warning: Citation `Bonamour2019' on page 3 undefined on input li
 ne 124.
@@ -1036,11 +1035,11 @@ Package rerunfilecheck Info: File `Manuscript.out' has not changed.
 Here is how much of TeX's memory you used:
  27093 strings out of 467866
  516614 string characters out of 5418312
- 907744 words of memory out of 5000000
+ 908744 words of memory out of 5000000
  55485 multiletter control sequences out of 15000+600000
  665042 words of font info for 95 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 98i,5n,108p,1894b,621s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 98i,5n,108p,2075b,621s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/tjcwo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
 cmmi10.pfb><C:/Users/tjcwo/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
 fonts/cm/cmr10.pfb><C:/Users/tjcwo/AppData/Local/Programs/MiKTeX/fonts/type1/pu
@@ -1049,9 +1048,9 @@ blic/amsfonts/cm/cmsy10.pfb><C:/Users/tjcwo/AppData/Local/Programs/MiKTeX/fonts
 type1/urw/times/utmb8a.pfb><C:/Users/tjcwo/AppData/Local/Programs/MiKTeX/fonts/
 type1/urw/times/utmr8a.pfb><C:/Users/tjcwo/AppData/Local/Programs/MiKTeX/fonts/
 type1/urw/times/utmri8a.pfb>
-Output written on Manuscript.pdf (8 pages, 110273 bytes).
+Output written on Manuscript.pdf (8 pages, 110318 bytes).
 PDF statistics:
- 152 PDF objects out of 1000 (max. 8388607)
+ 151 PDF objects out of 1000 (max. 8388607)
  30 named destinations out of 1000 (max. 500000)
  109 words of extra memory for PDF output out of 10000 (max. 10000000)
 

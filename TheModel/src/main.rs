@@ -82,6 +82,37 @@ fn write_csv_header(path: &str) -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
+
+fn write_csv_header_exploration(path: &str) -> Result<(), Box<dyn std::error::Error>> {
+
+    let file = match File::create(&path) {
+        Ok(f) => f,
+        Err(e) => return Err(Box::new(e)),
+    };
+
+    let buf_writer = BufWriter::new(file);
+    let mut wtr = Writer::from_writer(buf_writer);
+
+    wtr.write_record(&[
+        "n_min",
+        "g_mean",
+        "g_sd",
+        "m_switch",
+        "r_fighter",
+        "r_m",
+        "r_baseline",
+        "mu",
+        "y_max",
+        "lambda",
+        "gammah",
+        "gammal",
+        ""
+    ])?;
+
+    wtr.flush()?;
+    Ok(())
+}
+
 fn write_csv_headerLH(path: &str) -> Result<(), Box<dyn std::error::Error>> {
 
     let file = match File::create(&path) {
@@ -1093,7 +1124,7 @@ fn main() -> std::io::Result<()>  {
     let _ = write_csv_headerLH(&LHpath2);
 
 /////////////////////////////////////////// Initialise parameters \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
-    let mut env0 = Environment {
+    let mut env = Environment {
         etatilde: 0.5, // prior for eta
         eta: 0.5, //(i) pdf over patch population densities
         eta_prime: 0.5, //(i) pdf over patch population densities post some event
@@ -1133,6 +1164,8 @@ fn main() -> std::io::Result<()>  {
         pert_survival: vec![0.;NPI], // (pi) probability of survival given prior belief pi
     };
 
+    let env0: Environment = env.clone();
+
     // find ess strategy and demographic stability
     env0.run(&policypath);
 
@@ -1162,45 +1195,74 @@ fn main() -> std::io::Result<()>  {
     r.exec(&format!("path <- '{}'", path3))?;
     r.exec("source('src/LifeHistory.r')")?;
 
-// // climate stochasticity: 
-//     let path = format!("./Results/{}/stoch/", project_id);
-//     let path_construct = Path::new(&path);
-//     // Ensure parent directory exists
-//     let _ = fs::create_dir_all(path_construct); // Create directory path if it doesn't exist
-//     let _ = write_csv_header(&path);
-//     (0..iterations).into_par_iter().for_each(|g|  {
-//         // Initialise stochastic variables
-//         let mut rng = rand::thread_rng();
-//         let habitat;
-//         if rng.gen::<f64>() < 0.5 {
-//             habitat = 1;
-//         } else {
-//             habitat = 0;
-//         }
-//         let mut env = env0.clone();
-//         let mut agent = agent0.clone();
-//         agent.mutate(1.0, 1.0); // randomize resident loci
-//         env.pop = init_pop(1000, agent);   
-//         env.habitat = habitat;
-//         let x = rng.gen_range(0.0..1.0); // uniform sample from parameter space
-//         env.stoch = x;
+// climate stochasticity: 
+    let parpath = format!("./Results/{}/stoch/", project_id);
+    let path_construct = Path::new(&parpath);
+    // Ensure parent directory exists
+    let _ = fs::create_dir_all(path_construct); // Create directory path if it doesn't exist
+    let _ = write_csv_header_exploration(format!("{}results.csv", &parpath));
+    for stoch in 0..11 {
+        // Initialise stochasticity parameters
+        env.gammah = stoch as f64/10.;
+        env.gammal = env.gammah/2.;
+
+        // prepare folder for project and ESS results
+        let projectpath = format!("{}{}/", parpath, env.gammah);
+        let path_construct1 = Path::new(&projectpath);
+        let _ = fs::create_dir_all(path_construct1); // Create directory path if it doesn't exist
         
-//         println!("Simulation started: stoch: {}, trial: {}", x, g);
-//         run(
-//             generations, 
-//             &path, 
-//             Some(&(x.to_string()+"_stoch_")), 
-//             Some(&g),
-//             env
-//         );
-//         println!("Simulation done: stoch: {}, trial: {}", x, g);
-//         if g % 5 == 0 {
-//             let mut r_guard = r_mutex.lock().unwrap();
-//             r_guard.exec(&format!("run_stoch_plot('{}')", path)).unwrap();
-//         }
-//     });
-//     let mut r = RSession::new()?;
-//     r.exec(&format!("run_stoch_plot('{}')", path)).unwrap();
+        // prepare folder for natural patch dynamics
+        let path2 = format!("{}natural/", projectpath);
+        let path_construct2 = Path::new(&path2);
+        let _ = fs::create_dir_all(path_construct2); // Create directory path if it doesn't exist
+
+        // prepare folder for lab patch dynamics
+        let path3 = format!("{}lab/", projectpath);
+        let path_construct3 = Path::new(&path3);
+        let _ = fs::create_dir_all(path_construct3); // Create directory path if it doesn't exist
+        
+        let policypath = format!("{}Policies.csv", projectpath);
+        let _ = write_csv_header(&policypath);
+        
+        let LHpath1 = format!("{}LifeHistory.csv", path2);
+        let _ = write_csv_headerLH(&LHpath1); 
+        
+        let LHpath2 = format!("{}LifeHistory.csv", path3);
+        let _ = write_csv_headerLH(&LHpath2);
+        
+        println!("Simulation started: stoch: {}, trial: {}", x, g);
+        env.run(&parpath);
+        
+        // life history projection with natural patch dynamics
+        println!("Running life history projection with natural patch dynamics...");
+        let pnatural = env0.pno.clone();
+        env0.lifehistory(&LHpath1, pnatural);
+        
+        // life history projection with lab patch dynamics (e.g. fixed patch sizes)
+        println!("Running life history projection with lab patch dynamics...");
+        let mut plab = vec![vec![0.;2];2];
+        plab[1][1] = 1.;
+        plab[0][0] = 1.;
+        env0.lifehistory(&LHpath2, plab);
+
+        println!("Running R script to plot ESS strategy...");
+        r.exec(&format!("path <- '{}'", projectpath))?;
+        r.exec("source('src/sim_plot.r')")?;
+        
+        // plot
+        println!("Running R script to plot Life History with natural patch dynamics...");
+        r.exec(&format!("path <- '{}'", path2))?;
+        r.exec("source('src/LifeHistory.r')")?;
+
+        // plot
+        println!("Running R script to plot Life History with lab patch dynamics...");
+        r.exec(&format!("path <- '{}'", path3))?;
+        r.exec("source('src/LifeHistory.r')")?;
+
+        try_print(vec, &parpath)
+    }
+    let mut r = RSession::new()?;
+    r.exec(&format!("run_stoch_plot('{}')", parpath)).unwrap();
 
     Ok(())
 }
