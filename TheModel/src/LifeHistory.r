@@ -9,10 +9,11 @@ suppressPackageStartupMessages({
   library(akima)
   library(fields)
   library(ggpubr)
+  require(colorspace)
 })
 
-# args <- commandArgs(trailingOnly = TRUE)
-# path <- args[1]
+args <- commandArgs(trailingOnly = TRUE)
+path <- args[1]
 
 run_LH_plots <- function(path) {
 
@@ -46,13 +47,15 @@ run_LH_plots <- function(path) {
     }
   }
 
-  pdf(paste0(path, "/LH_lowi.pdf"), width = 10, height = 8)
+  png(paste0(path, "/LH_lowi.png"), width = 10, height = 8, units = "in", res = 600)
   par(mar = c(5, 5, 5, 5), oma = c(3, 6, 1, 6.65))
-
+  # require(colorRamp)
+  pal <- colorRampPalette(c("#ffefef", "#afca13", "#00582f"))
   # Heatmap
   image.plot(
     t_vals, m_vals, z,
-    col = hcl.colors(100, "Inferno"),
+    col = pal(33),
+    # useRaster = TRUE,
     xlab = bquote("Age in growth cycles "(t)),
     ylab = bquote("Expected reproductive quality "(m)),
     legend.lab = expression("Frequency of state m"),
@@ -60,7 +63,7 @@ run_LH_plots <- function(path) {
     cex.lab = 1.5,
     legend.cex = 1.5,
     legend.line = 4,
-    axis.args = list(cex.axis = 1.5),
+    axis.args = list(cex.axis = 1.5), 
     main = "Life history projection in low population densities"
   )
   dev.off()
@@ -92,13 +95,14 @@ run_LH_plots <- function(path) {
     }
   }
 
-  pdf(paste0(path, "/LH_highi.pdf"), width = 10, height = 8)
+  png(paste0(path, "/LH_highi.png"), width = 10, height = 8, units = "in", res = 600)
   par(mar = c(5, 5, 5, 5), oma = c(3, 6, 1, 6.65))
 
   # Heatmap
   image.plot(
     t_vals, m_vals, z,
-    col = hcl.colors(100, "Inferno"),
+    col = pal(33),
+    # useRaster = TRUE,
     xlab = bquote("Age in growth cycles "(t)),
     ylab = bquote("Expected reproductive quality "(m)),
     legend.lab = expression("Frequency of state m"),
@@ -138,13 +142,14 @@ run_LH_plots <- function(path) {
     }
   }
 
-  pdf(paste0(path, "/size_lowi.pdf"), width = 10, height = 8)
+  png(paste0(path, "/size_lowi.png"), width = 10, height = 8, units = "in", res = 600)
   par(mar = c(5, 5, 5, 5), oma = c(3, 6, 1, 6.65))
 
   # Heatmap
   image.plot(
     t_vals, m_vals, z,
-    col = hcl.colors(100, "Inferno"),
+    col = pal(33),
+    # useRaster = TRUE,
     xlab = bquote("Age in growth cycles "(t)),
     ylab = bquote("Life stage "(s)),
     legend.lab = expression("Frequency of state s"),
@@ -184,13 +189,14 @@ run_LH_plots <- function(path) {
     }
   }
 
-  pdf(paste0(path, "/size_highi.pdf"), width = 10, height = 8)
+  png(paste0(path, "/size_highi.png"), width = 10, height = 8, units = "in", res = 600)
   par(mar = c(5, 5, 5, 5), oma = c(3, 6, 1, 6.65))
 
   # Heatmap
   image.plot(
     t_vals, m_vals, z,
-    col = hcl.colors(100, "Inferno"),
+    col = pal(33),
+    # useRaster = TRUE,
     xlab = bquote("Age in growth cycles "(t)),
     ylab = bquote("Life stage "(s)),
     legend.lab = expression("Frequency of state s"),
