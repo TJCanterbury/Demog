@@ -1149,11 +1149,6 @@ fn main() -> std::io::Result<()>  {
     let pnatural = env0.pno.clone();
     env0.lifehistory(&LHpath1, pnatural);
     
-    // plot
-    r.exec(&format!("path <- '{}'", path2))?;
-    r.exec("source('src/LifeHistory.r')")?;
-
-
 
     // life history projection with lab patch dynamics (e.g. fixed patch sizes)
     println!("Running life history projection with lab patch dynamics...");
@@ -1162,7 +1157,10 @@ fn main() -> std::io::Result<()>  {
     plab[0][0] = 1.;
     env0.lifehistory(&LHpath2, plab);
     
-    // plot
+    // LH plots
+    r.exec(&format!("path <- '{}'", path2))?;
+    r.exec("source('src/LifeHistory.r')")?;
+
     r.exec(&format!("path <- '{}'", path3))?;
     r.exec("source('src/LifeHistory.r')")?;
 

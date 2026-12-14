@@ -15,7 +15,7 @@ suppressPackageStartupMessages({
 # path <- args[1]
 
 run_LH_plots <- function(path) {
-
+  print(paste0("Printing to path: ", path))
   readfile <- read.csv(paste0(path, "LifeHistory.csv"))
 
   # low population density
@@ -45,14 +45,16 @@ run_LH_plots <- function(path) {
       z[ti, ei] <- z[ti, ei] / tsum
     }
   }
-
-  pdf(paste0(path, "/LH_lown.pdf"), width = 10, height = 8)
+  png(paste0(path, "/LH_lowi.png"), width = 10, height = 8, units = "in", res = 600)
   par(mar = c(5, 5, 5, 5), oma = c(3, 6, 1, 6.65))
+  # require(colorRamp)
+  pal <- colorRampPalette(c("#ffefef", "#afca13", "#00582f"))
+  pae <- colorRampPalette(c("#f8ffef", "#ca1359", "#580000"))
 
   # Heatmap
   image.plot(
     t_vals, e_vals, z,
-    col = hcl.colors(100, "Inferno"),
+    col = pae(33),
     xlab = bquote("Age in growth cycles "(t)),
     ylab = bquote("Energy reserves "(e)),
     legend.lab = expression("Frequency of state e"),
@@ -92,13 +94,13 @@ run_LH_plots <- function(path) {
     }
   }
 
-  pdf(paste0(path, "/LH_highn.pdf"), width = 10, height = 8)
+  png(paste0(path, "/LH_highn.png"), width = 10, height = 8, units = "in", res = 600)
   par(mar = c(5, 5, 5, 5), oma = c(3, 6, 1, 6.65))
 
   # Heatmap
   image.plot(
     t_vals, e_vals, z,
-    col = hcl.colors(100, "Inferno"),
+    col = pae(33),
     xlab = bquote("Age in growth cycles "(t)),
     ylab = bquote("Energy reserves "(e)),
     legend.lab = expression("Frequency of state e"),
@@ -138,13 +140,13 @@ run_LH_plots <- function(path) {
     }
   }
 
-  pdf(paste0(path, "/size_lown.pdf"), width = 10, height = 8)
+  png(paste0(path, "/size_lown.png"), width = 10, height = 8, units = "in", res = 600)
   par(mar = c(5, 5, 5, 5), oma = c(3, 6, 1, 6.65))
 
   # Heatmap
   image.plot(
     t_vals, s_vals, z,
-    col = hcl.colors(100, "Inferno"),
+    col = pal(33),
     xlab = bquote("Age in growth cycles "(t)),
     ylab = bquote("Life stage "(s)),
     legend.lab = expression("Frequency of state s"),
@@ -184,13 +186,13 @@ run_LH_plots <- function(path) {
     }
   }
 
-  pdf(paste0(path, "/size_highn.pdf"), width = 10, height = 8)
+  png(paste0(path, "/size_highn.png"), width = 10, height = 8, units = "in", res = 600)
   par(mar = c(5, 5, 5, 5), oma = c(3, 6, 1, 6.65))
 
   # Heatmap
   image.plot(
     t_vals, s_vals, z,
-    col = hcl.colors(100, "Inferno"),
+    col = pal(33),
     xlab = bquote("Age in growth cycles "(t)),
     ylab = bquote("Life stage "(s)),
     legend.lab = expression("Frequency of state s"),
