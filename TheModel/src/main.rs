@@ -106,7 +106,8 @@ fn write_csv_header_exploration(path: &str) -> Result<(), Box<dyn std::error::Er
         "lambda",
         "gammah",
         "gammal",
-        ""
+        "plabswitch",
+        "time"
     ])?;
 
     wtr.flush()?;
@@ -1086,6 +1087,216 @@ impl Environment {
             }
             t+=1.;
         }
+    }
+
+    fn Sensitivity_LtoH(&mut self, switch:usize) -> f64 {
+        // init distribution
+        for state in 0..N_states{
+            self.rhoi[state][0] = self.rhotilde[state]*(1.)*100.*self.q(0);
+            self.rhoi[state][1] = self.rhotilde[state]*(0.)*100.*self.q(1);
+        }
+        let mut popsize: f64 = 100.*self.q(0);
+        let mut t=1;
+
+        let mut plab:Vec<Vec<f64>> = vec![vec![0.;2];2];
+        plab[1][0] = 0.;
+        plab[0][0] = 1.;
+        plab[1][1] = 0.;
+        plab[0][1] = 1.;
+
+        // project distribution
+        while popsize > 1.{
+            println!("Population size: {}", popsize);
+
+            // switch to test sensitivity
+            if t > switch {
+                plab[1][0] = 1.;
+                plab[0][0] = 0.;
+                plab[1][1] = 1.;
+                plab[0][1] = 0.;
+            }
+
+            // calculate posterior distribution to developmnent
+            for stateprime in 0..N_states{
+                let (_sprime, piprime, _mprime) = self.state_invert(stateprime);
+                self.rhohat[0][stateprime] = 0.;
+                self.rhohat[1][stateprime] = 0.;
+                for state in 0..N_states{
+                    let (s, pi, m) = self.state_invert(state);
+                    for g in 0..G{
+                        self.rhohat[0][stateprime] += 
+                            self.dev_m[stateprime][idx(s, piprime, m)][g][self.x[idx(s, piprime, m)]] * 
+                            self.pipig[piprime][pi][g] *
+                            self.L_g_i[g][0] *
+                            self.rhoi[state][0];
+                        self.rhohat[1][stateprime] += 
+                            self.dev_m[stateprime][idx(s, piprime, m)][g][self.x[idx(s, piprime, m)]] * 
+                            self.pipig[piprime][pi][g] *
+                            self.L_g_i[g][1] *
+                            self.rhoi[state][1];
+                    }
+                }
+            }
+            let mut cumul = 0.;
+            for state in 0..N_states{
+                cumul += self.rhohat[0][state] + self.rhohat[1][state];
+            }
+            println!("popsize post development: {}", cumul);
+
+            // calculate posterior to deaths
+            for state in 0..N_states{
+                self.rhoi[state].fill(0.);
+                self.rhoi[state][0] += (1.-self.lambda)*(plab[0][1] * self.rhohat[1][state] * (self.q(0)/self.q(1)) + plab[0][0] * self.rhohat[0][state]);
+                self.rhoi[state][1] += (1.-self.lambda)*(plab[1][1] * self.rhohat[1][state] + plab[1][0] * self.rhohat[0][state]);
+            }         
+            let mut cumul = 0.;
+            for state in 0..N_states{
+                cumul += self.rhoi[state][0] + self.rhoi[state][1];
+            }
+            println!("popsize post plab: {}", cumul);
+
+            // calculate posterior to bayesian updating
+            let mut rhoi_prime: Vec<Vec<f64>> = vec![vec![0.0;I]; N_states];
+            for state in 0..N_states{
+                for i in 0..I{
+                    // retrieve state
+                    let (s,piprime,m) = self.state_invert(state);
+
+                    // update rhoi
+                    rhoi_prime[state][i] = (0..NPI)
+                        .map(|pi| self.pipitime[piprime][pi] * self.rhoi[idx(s,pi,m)][i]).sum();
+                    
+                }
+            }
+            self.rhoi = rhoi_prime;
+            let mut cumul = 0.;
+            for state in 0..N_states{
+                cumul += self.rhoi[state][0] + self.rhoi[state][1];
+            }
+            println!("popsize post bayes: {}", cumul);
+
+            // update dif
+            popsize = 0.;
+            for state in 0..N_states{
+                popsize += self.rhoi[state][0] + self.rhoi[state][1];
+            }
+            t+=1;
+        }
+
+        let mut sum_fighter: f64 = 0.;
+        let mut sum_scrambler: f64 = 0.;
+        for i in 0..NPI{
+            sum_fighter += self.rhoi[idx(NS-1,i, NM-1)][1];
+            for m in 0..(NM-1){
+                sum_scrambler += self.rhoi[idx(NS-1,i, m)][1];
+            }
+        }
+        return sum_fighter / (sum_fighter + sum_scrambler)
+    }
+    
+    fn Sensitivity_HtoL(&mut self, switch:usize) -> f64 {
+        // init distribution
+        for state in 0..N_states{
+            self.rhoi[state][0] = self.rhotilde[state]*(0.)*100.*self.q(0);
+            self.rhoi[state][1] = self.rhotilde[state]*(1.)*100.*self.q(1);
+        }
+        let mut popsize: f64 = 100.*self.q(1);
+        let mut t=1;
+
+        let mut plab:Vec<Vec<f64>> = vec![vec![0.;2];2];
+        plab[1][0] = 1.;
+        plab[0][0] = 0.;
+        plab[1][1] = 1.;
+        plab[0][1] = 0.;
+
+        // project distribution
+        while popsize > 1.{
+            println!("Population size: {}", popsize);
+
+            // switch to test sensitivity
+            if t > switch {
+                plab[1][0] = 0.;
+                plab[0][0] = 1.;
+                plab[1][1] = 0.;
+                plab[0][1] = 1.;
+            }
+
+            // calculate posterior distribution to developmnent
+            for stateprime in 0..N_states{
+                let (_sprime, piprime, _mprime) = self.state_invert(stateprime);
+                self.rhohat[0][stateprime] = 0.;
+                self.rhohat[1][stateprime] = 0.;
+                for state in 0..N_states{
+                    let (s, pi, m) = self.state_invert(state);
+                    for g in 0..G{
+                        self.rhohat[0][stateprime] += 
+                            self.dev_m[stateprime][idx(s, piprime, m)][g][self.x[idx(s, piprime, m)]] * 
+                            self.pipig[piprime][pi][g] *
+                            self.L_g_i[g][0] *
+                            self.rhoi[state][0];
+                        self.rhohat[1][stateprime] += 
+                            self.dev_m[stateprime][idx(s, piprime, m)][g][self.x[idx(s, piprime, m)]] * 
+                            self.pipig[piprime][pi][g] *
+                            self.L_g_i[g][1] *
+                            self.rhoi[state][1];
+                    }
+                }
+            }
+            let mut cumul = 0.;
+            for state in 0..N_states{
+                cumul += self.rhohat[0][state] + self.rhohat[1][state];
+            }
+            println!("popsize post development: {}", cumul);
+
+            // calculate posterior to deaths
+            for state in 0..N_states{
+                self.rhoi[state].fill(0.);
+                self.rhoi[state][0] += (1.-self.lambda)*(plab[0][1] * self.rhohat[1][state] * (self.q(0)/self.q(1)) + plab[0][0] * self.rhohat[0][state]);
+                self.rhoi[state][1] += (1.-self.lambda)*(plab[1][1] * self.rhohat[1][state] + plab[1][0] * self.rhohat[0][state]);
+            }         
+            let mut cumul = 0.;
+            for state in 0..N_states{
+                cumul += self.rhoi[state][0] + self.rhoi[state][1];
+            }
+            println!("popsize post plab: {}", cumul);
+
+            // calculate posterior to bayesian updating
+            let mut rhoi_prime: Vec<Vec<f64>> = vec![vec![0.0;I]; N_states];
+            for state in 0..N_states{
+                for i in 0..I{
+                    // retrieve state
+                    let (s,piprime,m) = self.state_invert(state);
+
+                    // update rhoi
+                    rhoi_prime[state][i] = (0..NPI)
+                        .map(|pi| self.pipitime[piprime][pi] * self.rhoi[idx(s,pi,m)][i]).sum();
+                    
+                }
+            }
+            self.rhoi = rhoi_prime;
+            let mut cumul = 0.;
+            for state in 0..N_states{
+                cumul += self.rhoi[state][0] + self.rhoi[state][1];
+            }
+            println!("popsize post bayes: {}", cumul);
+
+            // update dif
+            popsize = 0.;
+            for state in 0..N_states{
+                popsize += self.rhoi[state][0] + self.rhoi[state][1];
+            }
+            t+=1;
+        }
+
+        let mut sum_fighter: f64 = 0.;
+        let mut sum_scrambler: f64 = 0.;
+        for i in 0..NPI{
+            sum_fighter += self.rhoi[idx(NS-1,i, NM-1)][0];
+            for m in 0..(NM-1){
+                sum_scrambler += self.rhoi[idx(NS-1,i, m)][0];
+            }
+        }
+        return sum_fighter / (sum_fighter + sum_scrambler)
     }
 
 }
