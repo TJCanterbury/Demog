@@ -329,7 +329,7 @@ Patch population density state,
 \end_layout
 
 \begin_layout Itemize
-Size state,
+Life stage,
  
 \begin_inset Formula $s\in\{1,2,...,S\}$
 \end_inset
@@ -339,11 +339,11 @@ Size state,
 \begin_inset Formula $S$
 \end_inset
 
- is their size at maturity.
+ is the adult life-stage.
 \end_layout
 
 \begin_layout Itemize
-Patch belief state,
+Patch belief,
  
 \begin_inset Formula $\pi=\{0,1/I,2/I,...,(I-1)/I,I/I\}$
 \end_inset
@@ -358,7 +358,7 @@ Patch belief state,
 \end_layout
 
 \begin_layout Itemize
-Reproductive quality state,
+Reproductive morph,
  
 \begin_inset Formula $m\in\{0,1/M,2/M,...,M/M\}$
 \end_inset
