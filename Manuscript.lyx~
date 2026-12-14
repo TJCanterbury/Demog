@@ -128,67 +128,25 @@ such as human land use,
 It was observed that a reduction in adult food availability of Blowflies limits their fecundity and so reduces scramble competition for food in offspring larval stages and the population grows (Nicholson,
  1957).
  Larvae are then more likely to survive and develop into high-quality adults,
- but will then have more competition (Brass et al,
- 2013),
- further reducing individual fecundity.
- 
-\end_layout
-
-\begin_layout Standard
-First,
- both their mathematical model and their lab experiments on Blowflies,
- supported the prediction that high performance individuals were those that could not afford to develop high-quality phenotypes but for the same underlying reason (scarcity of food during early development) had low competition at adulthood and so greater observed fecundities.
- Meanwhile,
- high-quality individuals can only emerge in favourable conditions that will also afford high survival rates and so greater competition for resources at adulthood,
- and so the lowest observed performance.
- Without plasticity,
- they found that .
+ but will then have more larval competition and lower quality larvae as the population grows,
+ population decline again (Brass et al,
+ 2013).
+ The benefits of high-quality phenotypic traits for population growth are thus short lived,
+ they predict that they will emerge only where the population is least abundant and most unstable;
+ perhaps affording developmental rescue for the most vulnerable populations,
+ but not contributing to the persistence of large populations for which there is not enough excess food to develop costly alternative phenotypes.
  It remains to be seen how adaptation and internal cues influence this dynamic.
- While plasticity may buffer climate effects for high density populations,
- and low competition may compensate for stressors in low density populations,
- these dynamics are troubling from the perspective of adaptation.
- Consider that an appropriate response to climatic cues may be to invest in developing a more costly alternative phenotype.
- Small and vulnerable populations may benefit from high individual level performance but they cannot afford costly alternative phenotypes,
- meaning alternative phenotypes wont be expressed,
- and so will not be exposed to selection pressures;
- density dependence buffers climatic effects but the underlying resource constraints during development may prevent phenotypic accommodation,
- and limiting population evolvability and long-term climate resilience.
- 
 \end_layout
 
 \begin_layout Standard
-Another source of hope is that adaptive responses can be surprisingly rapid despite the mutation rates being low (CITE),
- but this may largely depend on selection for standing genetic and epigenetic variation which must be of limited adaptive scope (CITE).
-\end_layout
-
-\begin_layout Standard
-There remains much we can do,
- in principle,
- to improve these models and so generate more robust and informative guidance for policy makers.
- For instance,
- models of demographic change have yet to synthesise reports from the evolutionary theory literature of the great speeds (within ecological timescales) at which adaptation can occur and of the important role of plasticity and agency of individuals in accommodating this adaptation and resilience (westeberhard)(CITE).
- Benton (2012) (CITE),
- shows how the complexities of real populations resulting from individual-level genetic variation and plasticity can play a strong role in population responses.
- We need more models like this,
- elucidating what variables are important in population dynamics,
- in order to develop appropriate theory,
- generate accurate empirical predictions,
- and present robust and effective policy guidance (CITE).
- Research within behavioural ecology has increasingly focused on the roles of uncertainty,
- state-dependent decision making,
- and learning;
- with implications for the evolution of various behavioural and developmental strategies (CITE CITE CITE),
- but their roles in population dynamics and the implications for us remain largely speculative (CITE).
- 
-\end_layout
-
-\begin_layout Standard
-Populations seem to differ in their climate resilience (CITE)
-\end_layout
-
-\begin_layout Standard
-There is an ongoing mass extinction event and,
- as many of the relevant 
+Sensitive periods,
+ such as the larval stages of Nicholson's Blowflies,
+ vary in timing between species and this variation is another important component of a population's anthropogenic resilience (CITE).
+ While sensitive periods can represent critical developmental windows,
+ with their timing constrained by the underlying mechanisms of development (CITE),
+ in some instances we observe divergences in the timing of sensitive periods between closely related species that suggest they are adaptative.
+ In bulb mites,
+ we see that 
 \end_layout
 
 \begin_layout Subsection
@@ -240,6 +198,40 @@ Hypothesis
 
 \begin_layout Subsection
 Methods
+\end_layout
+
+\begin_layout Subsection
+conclusion
+\end_layout
+
+\begin_layout Standard
+There remains much we can do,
+ in principle,
+ to improve these models and so generate more robust and informative guidance for policy makers.
+ For instance,
+ models of demographic change have yet to synthesise reports from the evolutionary theory literature of the great speeds (within ecological timescales) at which adaptation can occur and of the important role of plasticity and agency of individuals in accommodating this adaptation and resilience (westeberhard)(CITE).
+ Benton (2012) (CITE),
+ shows how the complexities of real populations resulting from individual-level genetic variation and plasticity can play a strong role in population responses.
+ We need more models like this,
+ elucidating what variables are important in population dynamics,
+ in order to develop appropriate theory,
+ generate accurate empirical predictions,
+ and present robust and effective policy guidance (CITE).
+ Research within behavioural ecology has increasingly focused on the roles of uncertainty,
+ state-dependent decision making,
+ and learning;
+ with implications for the evolution of various behavioural and developmental strategies (CITE CITE CITE),
+ but their roles in population dynamics and the implications for us remain largely speculative (CITE).
+ 
+\end_layout
+
+\begin_layout Standard
+Populations seem to differ in their climate resilience (CITE)
+\end_layout
+
+\begin_layout Standard
+There is an ongoing mass extinction event and,
+ as many of the relevant 
 \end_layout
 
 \begin_layout Section

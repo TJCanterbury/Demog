@@ -1,0 +1,194 @@
+\documentclass[10pt]{article} %document class and font size
+\usepackage[utf8]{inputenc} %translates input encodings into a 'LaTeX internal language'
+\usepackage[english]{babel} %language module
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[numbers,sort&compress]{natbib} % allows \citep and \citet
+\usepackage{mathptmx}
+\usepackage{lineno}
+\usepackage{fullpage} %25 mm margins
+\usepackage{parskip} %paragraph spacing control
+\usepackage{titlesec} %title styles
+\usepackage[section]{placeins} %float position control stuff
+\usepackage{xcolor} %highlighting and colouring font
+\usepackage{breakcites} %citations don't leave margins
+\usepackage{lineno} %add line numbers to paragraphs
+\usepackage{etoolbox} 
+\usepackage{authblk} %author/affiliation style
+\usepackage[pdftex]{graphicx} %graphis
+\usepackage{tcolorbox} %allows construction of coloured boxes around texts
+\usepackage{caption}
+\usepackage{latexsym} %font for symbols
+\usepackage{amsfonts,amsmath,amssymb} %Maths fonts
+\usepackage{float} % gives the figure environment
+\usepackage{setspace} %gives \singlespacing, \onehalfspacing, and \doublespacing
+\usepackage[none]{hyphenat} %no hyphenations
+\usepackage{csquotes}
+\usepackage[percent]{overpic} %for adding labels to figure panels
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{authblk}
+\usepackage[colorlinks = true,
+linkcolor = blue,
+urlcolor  = blue,
+citecolor = blue,
+anchorcolor = blue]{hyperref}
+%\usepackage{jabbrv}
+
+% You can conditionalize code for latexml or normal latex using this.
+\newif\iflatexml\latexmlfalse
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}%
+\AtBeginDocument{\DeclareGraphicsExtensions{.pdf,.PDF,.eps,.EPS,.png,.PNG,.tif,.TIF,.jpg,.JPG,.jpeg,.JPEG}}
+\renewcommand{\cite}{\citep} %makes all "cite" commands automatically in parentheses
+\renewenvironment{abstract}
+{{\bfseries\noindent{\abstractname}\par\nobreak}}
+{\bigskip}
+
+\titlespacing{\section}{0pt}{*3}{*1}
+\titlespacing{\subsection}{0pt}{*2}{*0.5}
+\titlespacing{\subsubsection}{0pt}{*1.5}{0pt}
+
+\begin{document}
+	
+	\begin{titlepage}
+		\centering
+		
+		\vspace*{1.5cm}
+		{\Huge \textbf{The role of demography in the evolution of developmental strategies and the emergence of sensitive periods}\par}
+		
+		\vspace{1.5cm}
+		
+		\textbf{Authors}\\
+		\textit{Tristan J. Canterbury}$^{1*}$\\
+		\textit{Isabel Smallegange}$^{1}$
+		
+		\vspace{1cm}
+		
+		\textbf{Affiliations}\\
+		$^{1}$\textit{Department of Biology, Royal Holloway, University of London, Egham Hill, Egham, TW20 0EX, UK.}
+		
+		\vspace{1cm}
+		
+		\textbf{Correspondence}\\
+		$^*$Dr. Tristan J. Canterbury: \href{mailto:tjc19@protonmail.com}{\textit{tjc19@protonmail.com}}
+		
+		\vspace{1cm}
+		
+		\textbf{Running title}\\ \textit{Sensitive periods and demographic feedback}\\ 
+		
+		\vspace{1cm}
+		
+		\textbf{Keywords}\\ \textit{Information ecology; phenotypic plasticity; cue integration; agency; sensitive periods; demographic dynamics; density dependence.}.
+		
+		\vspace{1cm}
+		
+		\textbf{Counts}\\
+		Word count: \textit{0}\\
+		Number of references: \textit{0}\\
+		Number of figures: \textit{0}\\
+		Number of tables: \textit{0}\\
+		
+	\end{titlepage}
+	
+	\selectlanguage{english}
+	\sloppy
+	
+	\doublespacing %double spacing (can be placed within specific sections)
+	
+	\subsection*{Acknowledgements}
+	All authors contributed to the conceptual development of the model. TJC formulated the model, performed the computations, generated the results and wrote the first draft of the manuscript, and all authors contributed substantially to revisions. 
+	
+	\subsection*{Funding}
+	This work was made possible by a Leverhulme Trust grant to IS (RGP-2020-170).
+	
+	\subsection*{Data accessibility} All code and outputs can be accessed at TJC's GitHub directory Zenodo release \href{https://doi.org}{Demog1}.
+	
+	\subsection*{Competing interests}
+	The authors declare no competing interests.
+	
+	\pagebreak 
+	\begin{tcolorbox}[sharp corners, colback=green!5!white, opacityframe=0.0]
+		\begin{abstract}
+			Social cues are presumed valuable for managing social relationships but feedback between information use and uncertainty is poorly understood in social contexts. We model a dynamic game wherein each member of the choosy sex (e.g. female) decides whether to invest in gathering social information, and whether to divorce and enter the pairing pool, depending on her belief about her mate’s quality. We explore the roles of life history, sociality, and uncertainty structure. We find that endogenous uncertainty in the pairing pool plays a central role for their evolutionarily stable state-dependent strategies. Social feedback on the pairing pool can erode the value of gathering social information for long-lived species and high mate quality detectability, short-lived species can evolve to gather cues with high mortality costs, and greater parental investment means social cues are less valuable. In social contexts, uncertainty needs to be viewed as an endogenous variable that both drives and is driven by adaptive decision-making. 
+				Organisms must process information gathered from inherited and detected sources at all levels of biological organisation -- this is essential for an organisms to develop appropriately within their environments. %
+		\end{abstract}%
+	\end{tcolorbox}
+	
+	\section{Introduction} 
+
+As we do not expect human societies to mitigate their growing footprint on local and remote ecosystems any time soon, the survival of wild populations and of our ecosystems may depend on the agency of wild organisms to respond to anthropogenic stressors (CITE), and on the outcomes of natural selection (CITE), and on the emergent population and community dynamics (CITE). Of particular interest are developmental processes that accommodate covariation between environments and phenotypes---such as phenotypic plasticity, habitat selection, niche construction, and the development of individual variation that then undergoes natural selection. However, predictions as to the influence of these processes often make the simplifying assumption that they occur in isolation and rarely consider interactions between individual developmental processes and population or community dynamics, assuming that if such a correlation improves phenotype-environment match of individuals, that greater population resilience will follow.
+
+Theory and experiments on how individual variation, that emerges from phenotypic plasticity, interacts with population dynamics generate counter-intuitive predictions. It was observed that a reduction in adult food availability of Blowflies limits their fecundity and so reduces scramble competition for food in offspring larval stages and the population grows \cite{nicholson1957}. Larvae are then more likely to survive and develop into high-quality adults, but will then have more larval competition and lower quality larvae as the population grows, and then (as the adult density increases) declines again \cite{Brass2021}. The benefits of high-quality phenotypic traits for population growth are thus short lived, they predict that they will emerge only where the population is least abundant and most unstable; perhaps affording developmental rescue for the most vulnerable populations, but not contributing to the persistence of large populations for which there is not enough excess food to develop costly alternative phenotypes. It remains to be seen how adaptation and internal cues influence this dynamic.
+
+The developmental processes that underlie phenotypic plasticity often decide an organism's developmental path during moments in ontogeny of heightened sensitivity to environmental cues (sensitive periods) or critical developmental windows outside of which plasticity is entirely excluded. Sensitive periods, such as the larval stages of Nicholson's Blowflies, vary in timing between species and this variation may be another important component of a population's anthropogenic resilience (CITE). It seems likely that the demographic distribution that emerges from population dynamics may interact strongly or weakly depending on the timing in ontogeny of these sensitive periods, given that each demographic may compete for different resources. In bulb mites, we see that 
+
+Anthropogenic stressors may also generate novel relationships between variation in cue states and environment states (cue structure), or between environment states and the optimal phenotypic state (the selective environment), upon which the adaptive value of a given reaction norm depends \cite{Bonamour2019}. As populations may have adapted to prehistoric cue structures and selective environments, their reaction norms to environmental cues may be maladaptive in the Anthropocene. Thus individual variation in these reaction norms may be beneficial for anthropogenic resilience \cite{Cockrem2022}, as a population with individual variation in reaction norms increases the proportion of a population that will respond appropriately to novel anthropogenic cue structures.
+
+In all these states we have discussed there will be noise in the developmental system, and in the extrinsic cues and signals that individuals receive, and a limit as to how much information about relevant states of the world individuals can feasibly track, even if their ecosystem were to have truly deterministic dynamics (CITE). The result is that individuals will have irreducible uncertainties about the state of their selective environment \cite{Dall2010}, such as the state of the local population density, that they must mitigate for in some way in their decision-making \cite{Dall2002}.
+
+\subsection{Main question with examples}
+
+The main question is, given the predictability and severity of food limitations in an organism's environment, over what length of time do individuals invest in developing higher reproductive quality at an opportunity cost to investing in growth to exploit periods of abundant food?
+
+Developmental windows are periods in development where sensitivity to cues is heightened.
+
+Walasek et al. (2021), Walasek et al. (2022) find that the timing of when sensitive periods emerge depends on the reliability of cues increases across ontogeny, and their results suggest that both information and phenotypic states are modelled, with incremental development in fluctuating environments favouring residual (what?) development across ontogeny.
+
+Further, Walasek et al (2024) review current theory and empirical literature and suggest future models could better integrate with empirical research by incorporating phenomena found in empirical systems into our models, and design more models that can be tailored to the life histories of specific species. They encourage for instance that models that incorporate the life history trade-offs we see in the development of alternative phenotypes in bulb mites (between scramblers and fighters) (Smallegange, 2023; Smallegange et al., 2019), and it happens that authors interested in these taxa are also interested in bridging the gap in research between demographic modelling and agency with respect to development shaping demography (Smallegange ).
+
+\subsection{Developmental windows and sensitive periods}
+
+\subsection{Demography, agency and life-history}
+
+\subsection{Hypothesis}
+
+\subsection{Methods}
+
+\subsection{conclusion}
+
+There remains much we can do, in principle, to improve these models and so generate more robust and informative guidance for policy makers. For instance, models of demographic change have yet to synthesise reports from the evolutionary theory literature of the great speeds (within ecological timescales) at which adaptation can occur and of the important role of plasticity and agency of individuals in accommodating this adaptation and resilience (westeberhard)(CITE). Benton (2012) (CITE), shows how the complexities of real populations resulting from individual-level genetic variation and plasticity can play a strong role in population responses. We need more models like this, elucidating what variables are important in population dynamics, in order to develop appropriate theory, generate accurate empirical predictions, and present robust and effective policy guidance (CITE). Research within behavioural ecology has increasingly focused on the roles of uncertainty, state-dependent decision making, and learning; with implications for the evolution of various behavioural and developmental strategies (CITE CITE CITE), but their roles in population dynamics and the implications for us remain largely speculative (CITE). 
+
+Populations seem to differ in their climate resilience (CITE)
+
+There is an ongoing mass extinction event and, as many of the relevant 
+
+\section{Methods}
+
+We model a large population of asexual individuals, distributed in a metapopulation across habitat patches of equal size and quality, but each with a population density state with transition probabilities determined by the local population's growth rate. Each individual has three state dimensions---size ($s$), patch information ($\pi$), and reproductive quality ($m$)---upon which their developmental strategy is dependent, $x(s,\pi,m)$, which determines the fraction of ingested energy allocated to developing greater reproductive quality over growth to increase their size state (and so ultimately the local population growth rate). Size determines whether or not an individual is mature given they can only reproduce when they reach their maximum size $S$. An individual's patch information state gives them the subjective probabilities regarding each possible population density state of their habitat patch. Finally, an individual's reproductive quality state $m$ determines their rate of reproduction at maturity.
+
+We assume mutations are rare and of small effect such that effectively all individuals across the metapopulation have the same state-dependent developmental strategy (henceforth referred to as the resident strategy). Given the resident strategy we then do a forward projection using a Markov chain until demographic stability is reached at the metapopulation level (i.e. among patches). Given the probability distribution of population density states of patches, and assuming individuals have complete information as to this probability distribution and of the transition probabilities between patch pop. density states, we find the best response strategy for an invading individual (i.e. the developmental strategy that maximises their expected fitness).
+
+\subsection{The Life Cycle and Demographic Feedback}
+
+We model the life cycle of both individuals and of the patches they reside in (see figure 1).
+\begin{enumerate}
+\item Newborns disperse into random patches, with accurate prior information as to the probability distribution over patch population density states, and causing transitions in patch population density states.
+\item Individuals forage, with food availability being a random variable, normally distributed, with mean determined by the population density.
+\item Individuals update their patch information state given informativeness of food availability.
+\item Immature individuals allocate a proportion of their ingested energy towards increasing their future reproductive quality given their developmental strategy, the rest of the energy goes towards maturation (increasing their size). Mature individuals do not grow, investing all ingested energy towards current reproduction.
+\item Individuals die given a baseline probability of death from exogenous factors and given perturbations in patch quality (e.g. disease outbreaks) influenced by the patch population density state, and in turn causing transitions of patch states to lower population densities.
+\item Individuals that are of maximum size are mature and reproduce at rate determined by their reproductive quality state.
+\end{enumerate}
+
+\subsection{State dimensions}
+\begin{itemize}
+\item Patch population density state, $n\in\{0,1\}$, corresponding to low and high population density states respectively. We assume that $n$ determines the probability of patch quality decline and determining the availability of food. 
+\item Size state, $s\in\{1,2,...,S\}$, where $S$ is their size at maturity. \item Patch belief state, $\pi=\{0,1/I,2/I,...,(I-1)/I,I/I\}$, is an individual's implicit and subjective probability that the patch population density state is high, where $L$ determines the resolution of the belief state.
+\item Reproductive quality state, $m\in\{0,1/M,2/M,...,M/M\}$, corresponding to the quality of an individual's physiology and so the mass of their offspring. Further, any investment in quality above the quality threshold $m_{switch}$, results in an individual developing an alternative fighter phenotype, giving additional reproductive benefit $r_{fighter}$.
+\end{itemize}
+
+\section{Results}
+
+r
+
+\section{Discussion}
+
+d
+
+
+\selectlanguage{english}
+\FloatBarrier
+
+%\bibliographystyle{jabbrv_vancouver}
+\bibliographystyle{RS}
+\bibliography{Demog1.bib}
+\end{document}
