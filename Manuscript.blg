@@ -5,46 +5,53 @@ Reallocating 'name_of_file' (item size: 1) to 3 items.
 The style file: RS.bst
 Reallocating 'name_of_file' (item size: 1) to 11 items.
 Database file #1: Demog1.bib
+Warning--entry type for "ClimateActionTracker2026" isn't style-file defined
+--line 333 of file Demog1.bib
+Warning--entry type for "wildlifetrusts2026" isn't style-file defined
+--line 351 of file Demog1.bib
+Warning--I didn't find a database entry for "Bonamour2019"
+Warning--I didn't find a database entry for "Cockrem2022"
+Warning--empty year in ClimateActionTracker2026
 Warning--empty publisher in Dall2010
-You've used 4 entries,
+You've used 12 entries,
             2256 wiz_defined-function locations,
-            546 strings with 4800 characters,
-and the built_in function-call counts, 1778 in all, are:
-= -- 182
-> -- 68
-< -- 4
-+ -- 22
-- -- 20
-* -- 161
-:= -- 291
-add.period$ -- 4
-call.type$ -- 4
-change.case$ -- 26
-chr.to.int$ -- 4
-cite$ -- 5
-duplicate$ -- 71
-empty$ -- 134
-format.name$ -- 26
-if$ -- 368
+            615 strings with 6731 characters,
+and the built_in function-call counts, 5366 in all, are:
+= -- 524
+> -- 258
+< -- 8
++ -- 80
+- -- 78
+* -- 534
+:= -- 898
+add.period$ -- 12
+call.type$ -- 12
+change.case$ -- 87
+chr.to.int$ -- 12
+cite$ -- 14
+duplicate$ -- 189
+empty$ -- 386
+format.name$ -- 96
+if$ -- 1086
 int.to.chr$ -- 1
 int.to.str$ -- 0
-missing$ -- 3
-newline$ -- 17
-num.names$ -- 12
-pop$ -- 27
+missing$ -- 9
+newline$ -- 47
+num.names$ -- 36
+pop$ -- 82
 preamble$ -- 1
-purify$ -- 30
+purify$ -- 99
 quote$ -- 0
-skip$ -- 59
+skip$ -- 146
 stack$ -- 0
-substring$ -- 138
-swap$ -- 18
+substring$ -- 400
+swap$ -- 38
 text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 24
-warning$ -- 1
-while$ -- 15
+type$ -- 72
+warning$ -- 2
+while$ -- 38
 width$ -- 0
-write$ -- 41
-(There was 1 warning)
+write$ -- 120
+(There were 6 warnings)

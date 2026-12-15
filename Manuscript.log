@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.10.25)  6 DEC 2026 17:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.10.25)  15 DEC 2026 22:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1005,27 +1005,40 @@ been already used, duplicate ignored
                    \relax 
 l.109 	\begin
              {tcolorbox}[sharp corners, colback=green!5!white, opacityframe=...
-[1] [2]
+[1] [2] [3]
 
-Package natbib Warning: Citation `Bonamour2019' on page 3 undefined on input li
-ne 124.
+Package natbib Warning: Citation `Bonamour2019' on page 4 undefined on input li
+ne 126.
 
 
-Package natbib Warning: Citation `Cockrem2022' on page 3 undefined on input lin
-e 124.
+Package natbib Warning: Citation `Cockrem2022' on page 4 undefined on input lin
+e 126.
 
-[3] [4] [5]
+[4] [5]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-74.
+76.
 
 (C:\Users\tjcwo\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-(Manuscript.bbl [6])
+[6] (Manuscript.bbl [7]
+Underfull \hbox (badness 1320) in paragraph at lines 37--41
+[]\T1/ptm/m/n/10 Canterbury TJ, Dall SRX, Thorn-ton A, Mc-Na-mara JM. 2026. So-
+cial in-for-ma-tion use, feed-back in a
+ []
+
+
+Underfull \hbox (badness 1783) in paragraph at lines 37--41
+\T1/ptm/m/n/10 dy-namic game of di-vorce. \T1/ptm/m/it/10 Pro-ceed-ings of the 
+Royal So-ci-ety B: Bi-o-log-i-cal Sci-ences \T1/ptm/b/n/10 293\T1/ptm/m/n/10 , 
+20260734.
+ []
+
+)
 
 Package natbib Warning: There were undefined citations.
 
-[7] (Manuscript.aux)
+[8] (Manuscript.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1034,13 +1047,13 @@ Package rerunfilecheck Info: File `Manuscript.out' has not changed.
 (rerunfilecheck)             Checksum: 39A35E5BE5E46B7123F151B7441B85D4;1794.
  ) 
 Here is how much of TeX's memory you used:
- 27093 strings out of 467866
- 516614 string characters out of 5418312
- 907744 words of memory out of 5000000
- 55485 multiletter control sequences out of 15000+600000
+ 27126 strings out of 467866
+ 517276 string characters out of 5418312
+ 907867 words of memory out of 5000000
+ 55509 multiletter control sequences out of 15000+600000
  665042 words of font info for 95 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 98i,5n,108p,1894b,621s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 98i,5n,108p,2679b,637s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/tjcwo/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
 cmmi10.pfb><C:/Users/tjcwo/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
 fonts/cm/cmr10.pfb><C:/Users/tjcwo/AppData/Local/Programs/MiKTeX/fonts/type1/pu
@@ -1049,9 +1062,9 @@ blic/amsfonts/cm/cmsy10.pfb><C:/Users/tjcwo/AppData/Local/Programs/MiKTeX/fonts
 type1/urw/times/utmb8a.pfb><C:/Users/tjcwo/AppData/Local/Programs/MiKTeX/fonts/
 type1/urw/times/utmr8a.pfb><C:/Users/tjcwo/AppData/Local/Programs/MiKTeX/fonts/
 type1/urw/times/utmri8a.pfb>
-Output written on Manuscript.pdf (8 pages, 110273 bytes).
+Output written on Manuscript.pdf (9 pages, 119767 bytes).
 PDF statistics:
- 152 PDF objects out of 1000 (max. 8388607)
- 30 named destinations out of 1000 (max. 500000)
+ 184 PDF objects out of 1000 (max. 8388607)
+ 39 named destinations out of 1000 (max. 500000)
  109 words of extra memory for PDF output out of 10000 (max. 10000000)
 
